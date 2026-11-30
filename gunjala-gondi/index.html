@@ -410,7 +410,8 @@ figure{margin-top:36px}
 html.emb{scroll-behavior:auto}
 html.emb .cover{min-height:0}
 html.emb .progress,html.emb .index{display:none}
-html.emb .lb{position:absolute;inset:auto 0 auto 0}
+html.emb .lb{position:absolute;inset:0 0 auto 0;height:0;box-sizing:border-box}
+html.emb{overflow-y:hidden}
 .cover{padding-top:72px!important;padding-bottom:56px!important}
 .cover-body{padding:56px 0 72px!important}
 .metric span{right:auto!important;left:0}
@@ -773,7 +774,7 @@ h3{font-size:24px!important}
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){var el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;ev.preventDefault();parent.postMessage({type:'embed-scroll-to',y:el.getBoundingClientRect().top-24},'*')})});
   /* keep the lightbox inside the visible part of the page */
   var vp=null;addEventListener('message',function(e){var d=e.data;if(d&&d.type==='embed-viewport'&&isFinite(d.top)){vp=d;sendNav();place()}});
-  function place(){var lb=document.querySelector('.lb');if(!lb)return;var t=vp?Math.max(0,vp.top):0,b=vp?vp.bottom:innerHeight;lb.style.top=t+'px';lb.style.height=(b-t)+'px'}
+  function place(){var lb=document.querySelector('div.lb');if(!lb)return;var H=document.body.getBoundingClientRect().height,t=vp?Math.max(0,Math.min(vp.top,H)):0,b=vp?Math.min(vp.bottom,H):innerHeight;lb.style.top=t+'px';lb.style.height=(b-t)+'px'}
   document.addEventListener('click',function(){setTimeout(place,0)},true);
 })();
 </script>
